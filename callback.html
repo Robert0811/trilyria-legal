@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trilyria — Authorization</title>
+<style>
+  body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:680px;margin:50px auto;padding:0 20px;line-height:1.6;color:#1a1a1a;background:#fafafa;text-align:center}
+  h1{font-size:1.5rem}
+  .box{background:#fff;border:1px solid #ddd;border-radius:10px;padding:18px;margin:20px 0;word-break:break-all;font-family:monospace;font-size:1rem}
+  button{font-size:1rem;padding:10px 18px;border:0;border-radius:8px;background:#0066cc;color:#fff;cursor:pointer}
+  .muted{color:#666;font-size:.9rem}
+  .ok{color:#0a7a2f;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Trilyria — Authorization complete ✅</h1>
+<p>Copy the code below and paste it back to your uploader to finish connecting TikTok.</p>
+<div class="box" id="code">reading…</div>
+<button onclick="copyCode()">Copy code</button>
+<p class="muted" id="state"></p>
+<p class="muted">You can close this tab after copying.</p>
+<script>
+  const p = new URLSearchParams(location.search);
+  const code = p.get('code');
+  const state = p.get('state');
+  const err = p.get('error');
+  const el = document.getElementById('code');
+  if (err) { el.textContent = 'Error: ' + err + ' — ' + (p.get('error_description')||''); }
+  else if (code) { el.textContent = code; el.classList.add('ok'); }
+  else { el.textContent = 'No code found in URL.'; }
+  if (state) document.getElementById('state').textContent = 'state: ' + state;
+  function copyCode(){ if(code) navigator.clipboard.writeText(code); }
+</script>
+</body>
+</html>
